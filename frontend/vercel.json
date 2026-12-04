@@ -5,6 +5,14 @@
   "outputDirectory": "build",
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "https://api.maisonorderplanning.in/sitemap.xml"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.maisonorderplanning.in/api/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
