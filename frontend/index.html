@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0E0D" media="(prefers-color-scheme: dark)" />
+
+    <!-- Defaults for crawlers that skip JS. data-rh lets react-helmet-async
+         replace them instead of leaving duplicate tags. -->
+    <title>Store4all · Curated Objects for Everyday Life</title>
+    <meta name="description" content="Store4all is a curated store for everyday objects — tech, accessories and pieces chosen with intention, made to be kept." data-rh="true" />
+    <meta property="og:type" content="website" data-rh="true" />
+    <meta property="og:site_name" content="Store4all" />
+    <meta property="og:title" content="Store4all · Curated Objects for Everyday Life" data-rh="true" />
+    <meta property="og:description" content="Tech, accessories and everyday objects chosen with intention, made to be kept." data-rh="true" />
+    <meta property="og:image" content="https://maisonorderplanning.in/og-image.png" data-rh="true" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" data-rh="true" />
+    <meta name="twitter:image" content="https://maisonorderplanning.in/og-image.png" data-rh="true" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Fonts: preconnect + stylesheet link is faster than a CSS @import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" />
+
+    <!-- The Cashfree SDK is loaded by the payment and membership pages (src/utils/loadCashfree.js). -->
+
+    <script>
+      // Apply saved theme before paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>
